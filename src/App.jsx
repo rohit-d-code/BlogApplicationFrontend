@@ -15,7 +15,7 @@ function App() {
   const [showLogin, setShowLogin] = useState(false)
 
   return (
-    <UserInfoContext.Provider value = {undefined}>
+    <UserInfoContext.Provider value={null}>
       <Router>
         <Navbar />
         <main className="content-container">
