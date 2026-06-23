@@ -1,0 +1,227 @@
+/* LoginWindow.css */
+
+.login-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.28);
+    backdrop-filter: blur(10px);
+
+    z-index: 999;
+
+    animation: fadeIn 0.2s ease;
+}
+
+.login-window {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 92%;
+    max-width: 430px;
+
+    padding: 42px 34px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    /* Better border */
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    /* Glass effect */
+    backdrop-filter: blur(18px);
+
+    border-radius: 28px;
+
+    /* More premium shadow */
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.18),
+        0 8px 24px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    z-index: 1000;
+
+    animation: modalShow 0.22s ease;
+}
+
+/* Small top glow line */
+
+.login-window::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 120px;
+    height: 4px;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(0, 0, 0, 0.25),
+        transparent
+    );
+}
+
+@keyframes modalShow {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -47%) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.login-window h2 {
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+
+    color: #111827;
+}
+
+.login-window form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-window input {
+    width: 100%;
+
+    padding: 15px 18px;
+
+    border-radius: 16px;
+
+    border: 1px solid #dbe1e8;
+
+    background: rgba(248, 250, 252, 0.95);
+
+    font-size: 0.96rem;
+    color: #111827;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+}
+
+.login-window input::placeholder {
+    color: #94a3b8;
+}
+
+.login-window input:focus {
+    background: white;
+
+    border-color: #9ca3af;
+
+    box-shadow:
+        0 0 0 4px rgba(17, 24, 39, 0.06),
+        0 4px 14px rgba(0, 0, 0, 0.04);
+
+    transform: translateY(-1px);
+}
+
+.login-window button[type="submit"] {
+    margin-top: 10px;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 16px;
+
+    background: #111827;
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-window button[type="submit"]:hover {
+    background: #000000;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.16);
+}
+
+.login-window button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.close-btn {
+    position: absolute;
+
+    top: 16px;
+    right: 16px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(243, 244, 246, 0.85);
+
+    font-size: 1rem;
+    color: #374151;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+.close-btn:hover {
+    background: #e5e7eb;
+
+    transform: rotate(90deg);
+}
+
+@media (max-width: 600px) {
+    .login-window {
+        padding: 36px 24px;
+        border-radius: 22px;
+    }
+
+    .login-window h2 {
+        font-size: 1.7rem;
+    }
+}

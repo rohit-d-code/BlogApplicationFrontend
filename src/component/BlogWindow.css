@@ -1,0 +1,39 @@
+/* BlogWindow.css */
+
+.blog-window {
+  width: 100%;
+  max-width: 920px;
+  padding: 34px 34px 36px;
+  margin: 24px 0;
+  background: #ffffff;
+  border-radius: 28px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 32px 90px rgba(15, 23, 42, 0.06);
+}
+
+.blog-window h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1.05;
+  color: #0f172a;
+}
+
+.blog-window p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #334155;
+  max-width: 72ch;
+}
+
+.blog-window .intro {
+  margin-top: 18px;
+  color: #475569;
+}
+
+.blog-window .divider {
+  height: 1px;
+  margin: 28px 0;
+  background: #e2e8f0;
+  border: none;
+}
