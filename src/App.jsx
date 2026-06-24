@@ -17,7 +17,7 @@ function App() {
   return (
     <UserInfoContext.Provider value={null}>
       <Router>
-        <Navbar />
+        <Navbar showLogin={showLogin} setShowLogin={setShowLogin}/>
         <main className="content-container">
           <div className="content-grid">
             <Sidebar />
@@ -33,7 +33,6 @@ function App() {
             <LoginWindow onClose={() => setShowLogin(false)} />
           )}
         </main>
-        <button type="button" className="login-btn" onClick={() => setShowLogin(true)}> login </button> 
         <footer className="page-footer">This is the end of the page</footer>
       </Router>
     </ UserInfoContext.Provider>
