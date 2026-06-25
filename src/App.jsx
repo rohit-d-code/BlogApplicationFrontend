@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'
 import './App.css'
 import BlogWindow from './component/BlogWindow'
-import { UserInfoContext } from './component/context/UserInfoContext'
+import AuthContextProvider from './component/context/AuthContext'
 import LoginWindow from './component/LoginWindow'
 import Navbar from './component/Navbar'
 import DashBoard from './component/pages/DashBoard'
@@ -15,7 +15,7 @@ function App() {
   const [showLogin, setShowLogin] = useState(false)
 
   return (
-    <UserInfoContext.Provider value={null}>
+    <AuthContextProvider>
       <Router>
         <Navbar showLogin={showLogin} setShowLogin={setShowLogin}/>
         <main className="content-container">
@@ -35,7 +35,7 @@ function App() {
         </main>
         <footer className="page-footer">This is the end of the page</footer>
       </Router>
-    </ UserInfoContext.Provider>
+    </AuthContextProvider>
   )
 }
 

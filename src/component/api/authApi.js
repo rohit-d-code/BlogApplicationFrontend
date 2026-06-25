@@ -1,5 +1,6 @@
-import { BASE_URL } from "../../constants/api";
 import axios from "axios";
+import { BASE_URL } from "../../constants/api";
+import { AuthContext } from "../context/AuthContext";
 
 const axiosAuthInstance = axios.create({
   baseURL: `${BASE_URL}`,
@@ -64,6 +65,7 @@ const signup = async (username, email, password, usertag) => {
 }
 
 const login = async (email, password) => {
+  // for testing purpose
   if (!validateEmail(email)) {
     throw new Error("Invalid email");
   }
@@ -71,28 +73,26 @@ const login = async (email, password) => {
     throw new Error("Invalid email");
   }
   console.log("Login Attempt");
-  const response = await axiosAuthInstance.post(
-    "/login", {
-    email: email,
-    password: password
-  }).then((response) => {
-      console.log(response);
-      localStorage.setItem("refreshToken", response.data.refreshToken);
-      localStorage.setItem("accessToken", response.data.accessToken);
-      console.log(response);
-  }).catch((error) => {
+  try {
+    const res = await axiosAuthInstance.post("/login", { email, password });
+    console.log("[LOGIN] : ", res);
+    localStorage.setItem("refreshToken", res.data.refreshToken);
+    localStorage.setItem("accessToken", res.data.accessToken);
+    if (!res.data.user) {
+      console.error("[Login] User not found");
+    }
+    return res.data;
+  } catch (error) {
     if (error.response) {
-      // Server responded with a non-2xx status (4xx, 5xx)
       console.error("[Login] Server error:", error.response.status, error.response.data);
     } else if (error.request) {
-      // Request was made but NO response received — server is down/unreachable
       console.error("[Login] Server is down or unreachable:", error.request);
     } else {
-      // Something went wrong setting up the request
       console.error("[Login] Request setup error:", error.message);
     }
     console.log(error);
-  });
+    throw error;
+  }
 }
 
 const logout = () => {
@@ -128,6 +128,6 @@ const getNewAccessToken = async () => {
 }
 
 export {
-  login,
-  signup
-}
+    login,
+    signup
+};

@@ -1,19 +1,32 @@
 import react, { useContext, useState } from 'react';
 import { BASE_URL } from '../constants/api';
 import { login, signup } from './api/authApi';
-import { UserInfoContext } from './context/UserInfoContext';
+import { AuthContext } from './context/AuthContext';
 import './LoginWindow.css';
 
 const ModeSelect = Object.freeze({LOGIN: "Login", SIGNUP: "Signup"});
 const LoginBlock = () => {
+  const [isLoading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const authData = useContext(AuthContext);
+
   const submitBtnHandler = (event) => {
     event.preventDefault();
+    console.log("Login subit butn clicked");
+    if(isLoading) return;
 
     const data = new FormData(event.target);
+    setLoading(true);
+    setError("");
     login(data.get('email'), data.get('password'))
-    .then(respData => {
-      console.log("[LoginWindow] : ", respData);
-    })
+      .then(responseData => {
+        console.log("[LoginWindow] : response: ", responseData);
+        authData.setUser(responseData.user);
+      }).catch(error => {
+        console.log(error);
+      }).finally(() => {
+        setLoading(false);
+      })
   }
   return (
     <>
@@ -22,24 +35,33 @@ const LoginBlock = () => {
         <input type="text" name="email"placeholder="Email" />
         <input type="password" name="password" placeholder="Password" />
 
-        <button type="submit">Login</button>
+        <button type="submit" >{isLoading? <>...</> : <>Login</>}</button>
       </form>
     </>
   )
 }
 
 const SignupBlock = () => {
+  const [isLoading, setLoading] = useState(false);
+
   const submitBtnHandler = (event) => {
     event.preventDefault();
     const data = new FormData(event.target);
 
-    signup(data.get('username'),
-      data.get('email'),
-      data.get('password'),
-      data.get('usertag')
-    ).then(respData => {
-      console.log("[SignupWindow] : ", respData);
-    })
+    try {
+      setLoading(true);
+      signup(data.get('username'),
+        data.get('email'),
+        data.get('password'),
+        data.get('usertag')
+      ).then(respData => {
+          console.log("[SignupWindow] : ", respData);
+      })
+    } catch (error) {
+      
+    } finally {
+      setLoading(false);
+    }
   }
   return (
   <>
@@ -60,7 +82,7 @@ const LoginWindow = ({ onClose }) => {
 
   const [mode, setMode] = useState(ModeSelect.LOGIN);
   const [error, setError] = react.useState('');
-  const userContextClient = useContext(UserInfoContext);
+  const authData = useContext(AuthContext);
 
   const onLoginBtnClick = () => {
     setMode(ModeSelect.LOGIN);

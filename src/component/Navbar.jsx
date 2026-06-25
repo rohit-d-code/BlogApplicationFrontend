@@ -1,7 +1,10 @@
-import react from 'react'
+import { useContext } from 'react'
 import './Navbar.css'
+import { AuthContext } from './context/AuthContext'
 
 const Navbar = ({showLogin, setShowLogin}) => {
+  const authData = useContext(AuthContext);
+  const userData = authData.user;
   const handleAccountBtnClick = () => {
     console.log("Account Button Clicked")
   }
@@ -20,7 +23,8 @@ const Navbar = ({showLogin, setShowLogin}) => {
         <a href="/create">New Blog</a>
       </div>
       <button type="button" className="auth-btn" onClick={onAuthBtnClick}>Login/Singup</button>
-      <button type="button" className="AccountBtn" onClick= {handleAccountBtnClick}>Account</button>
+      <button type="button" className="AccountBtn" onClick= {handleAccountBtnClick}>
+        {userData === null ? <span>Account</span> : <span>{userData.username}</span>}</button>
     </nav>
   )
 }
