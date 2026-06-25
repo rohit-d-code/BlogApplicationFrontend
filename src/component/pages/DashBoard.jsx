@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { Link } from 'react-router-dom'
-import { UserInfoContext } from '../context/UserInfoContext'
+import { AuthContext } from '../context/AuthContext'
 import './DashBoard.css'
 
 const stats = [
@@ -27,7 +27,7 @@ const activities = [
 ]
 
 const DashBoard = () => {
-  const userInfo = useContext(UserInfoContext)
+  const userInfo = useContext(AuthContext)
 
   const greeting = (() => {
     const h = new Date().getHours()

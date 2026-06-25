@@ -10,6 +10,10 @@
     z-index: 999;
 
     animation: fadeIn 0.2s ease;
+
+    border: none;
+    cursor: pointer;
+    padding: 0;
 }
 
 .login-window {
